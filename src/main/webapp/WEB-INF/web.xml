@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee 
+         http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+         version="4.0">
+
+    <display-name>EcoStyle_Backend</display-name>
+    
+    <welcome-file-list>
+        <welcome-file>index.html</welcome-file>
+    </welcome-file-list>
+
+    <!-- ================================================ -->
+    <!-- PRODUCTOS -->
+    <!-- ================================================ -->
+    <servlet>
+        <servlet-name>ProductoController</servlet-name>
+        <servlet-class>com.ecostyle.controller.ProductoController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ProductoController</servlet-name>
+        <url-pattern>/api/productos/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- ================================================ -->
+    <!-- USUARIOS -->
+    <!-- ================================================ -->
+    <servlet>
+        <servlet-name>UsuarioController</servlet-name>
+        <servlet-class>com.ecostyle.controller.UsuarioController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>UsuarioController</servlet-name>
+        <url-pattern>/api/usuarios/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- ================================================ -->
+    <!-- CARRITO -->
+    <!-- ================================================ -->
+    <servlet>
+        <servlet-name>CarritoController</servlet-name>
+        <servlet-class>com.ecostyle.controller.CarritoController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CarritoController</servlet-name>
+        <url-pattern>/api/carrito/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- ================================================ -->
+    <!-- BOLETA -->
+    <!-- ================================================ -->
+    <servlet>
+        <servlet-name>BoletaController</servlet-name>
+        <servlet-class>com.ecostyle.controller.BoletaController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>BoletaController</servlet-name>
+        <url-pattern>/api/boletas/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- ================================================ -->
+    <!-- DETALLE BOLETA -->
+    <!-- ================================================ -->
+    <servlet>
+        <servlet-name>DetalleBoletaController</servlet-name>
+        <servlet-class>com.ecostyle.controller.DetalleBoletaController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>DetalleBoletaController</servlet-name>
+        <url-pattern>/api/detalle-boleta/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- ================================================ -->
+    <!-- FAVORITOS -->
+    <!-- ================================================ -->
+    <servlet>
+        <servlet-name>FavoritoController</servlet-name>
+        <servlet-class>com.ecostyle.controller.FavoritoController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>FavoritoController</servlet-name>
+        <url-pattern>/api/favoritos/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- ================================================ -->
+    <!-- CATEGORIAS -->
+    <!-- ================================================ -->
+    <servlet>
+        <servlet-name>CategoriaController</servlet-name>
+        <servlet-class>com.ecostyle.controller.CategoriaController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CategoriaController</servlet-name>
+        <url-pattern>/api/categorias/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- ================================================ -->
+ 
+
+    <!-- ================================================ -->
+    <!-- IMAGENES -->
+    <!-- ================================================ -->
+    <servlet>
+        <servlet-name>ImagenController</servlet-name>
+        <servlet-class>com.ecostyle.controller.ImagenController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ImagenController</servlet-name>
+        <url-pattern>/api/imagenes/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- ================================================ -->
+    <!-- CONFIGURACIÓN CORS (Para frontend) -->
+    <!-- ================================================ -->
+    <filter>
+        <filter-name>CorsFilter</filter-name>
+        <filter-class>org.apache.catalina.filters.CorsFilter</filter-class>
+        <init-param>
+            <param-name>cors.allowed.origins</param-name>
+            <param-value>*</param-value>
+        </init-param>
+        <init-param>
+            <param-name>cors.allowed.methods</param-name>
+            <param-value>GET,POST,PUT,DELETE,OPTIONS</param-value>
+        </init-param>
+        <init-param>
+            <param-name>cors.allowed.headers</param-name>
+            <param-value>Content-Type,Authorization,X-Requested-With</param-value>
+        </init-param>
+    </filter>
+    <filter-mapping>
+        <filter-name>CorsFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+</web-app>
